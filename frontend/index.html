@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligent Job Search</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for better typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="header">
+        <h1>🔍 Intelligent Job Search Engine</h1>
+        <p>Powered by Spring Boot & Elasticsearch</p>
+    </header>
+
+    <main class="container">
+        <!-- Section for creating a new job -->
+        <section class="card job-creation-section">
+            <h2>Post a New Job</h2>
+            <form id="jobForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="title">Job Title</label>
+                        <input type="text" id="title" required placeholder="e.g., Senior Java Developer">
+                    </div>
+                    <div class="form-group">
+                        <label for="company">Company</label>
+                        <input type="text" id="company" required placeholder="e.g., Tech Corp">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="location">Location</label>
+                        <input type="text" id="location" required placeholder="e.g., Remote / New York">
+                    </div>
+                    <div class="form-group">
+                        <label for="jobType">Job Type</label>
+                        <select id="jobType" required>
+                            <option value="Full-time">Full-time</option>
+                            <option value="Contract">Contract</option>
+                            <option value="Part-time">Part-time</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="salary">Salary ($)</label>
+                        <input type="number" id="salary" required placeholder="e.g., 120000">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Job Description</label>
+                    <textarea id="description" rows="3" required placeholder="Describe the role..."></textarea>
+                </div>
+
+                <button type="submit" class="btn primary-btn">Post Job</button>
+                <div id="postMessage" class="message hidden"></div>
+            </form>
+        </section>
+
+        <!-- Section for searching jobs -->
+        <section class="card search-section">
+            <h2>Find Jobs</h2>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search by title, description or location...">
+                <button id="searchBtn" class="btn secondary-btn">Search</button>
+            </div>
+            
+            <div class="results-header">
+                <h3>Search Results</h3>
+            </div>
+            <div id="resultsContainer" class="results-container">
+                <p class="empty-state">No jobs to display yet. Post a job or search!</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

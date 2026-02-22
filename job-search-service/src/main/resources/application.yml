@@ -1,0 +1,9 @@
+server:
+  port: 9092
+
+spring:
+  application:
+    name: job-search-service
+
+  elasticsearch:
+    uris: http://localhost:9200
